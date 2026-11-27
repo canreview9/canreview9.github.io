@@ -1,5 +1,14 @@
 [
   {
+    "title": "프롬 (FROM)",
+    "url": "https://www.netflix.com/kr/title/81446288",
+    "label": "넷플릭스에서 보기",
+    "description": "시즌 1~3",
+    "provider": "streaming",
+    "icon": "▶",
+    "affiliate": false
+  },
+  {
     "title": "EVIL · 이블",
     "url": "https://www.coupangplay.com/content/8f3edbf3-6e4b-4fe0-ace4-cdd1aacd6509",
     "label": "쿠팡플레이에서 보기",
