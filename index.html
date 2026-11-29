@@ -130,6 +130,8 @@
 
     .copy { min-width: 0; padding: 0 10px; }
     .copy strong { display: block; font-size: 1.02rem; line-height: 1.35; }
+    .copy .season { margin-left: .35em; font-size: .76em; font-weight: 400; color: var(--muted); white-space: nowrap; }
+    .copy .watch-line { word-break: keep-all; overflow-wrap: normal; }
     .copy span {
       display: block;
       margin-top: 2px;
@@ -181,8 +183,8 @@
       <a class="link movie streaming" href="https://www.netflix.com/kr/title/81446288?preventIntent=true" target="_self" rel="noopener">
         <span class="icon netflix-icon" data-netflix-mark aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#b1060e" d="M5.398 0h4.332v23.679C8.262 23.731 6.818 23.84 5.398 24zm8.82 0h4.384v23.539c-1.444-.148-2.909-.247-4.384-.292z"/><path fill="#e50914" d="M5.398 0h4.669l8.535 23.539a72 72 0 0 0-4.999-.301z"/></svg></span>
         <span class="copy">
-          <strong>〈FROM · 프롬〉 넷플릭스에서 보기</strong>
-          <span>시즌 1~3</span>
+          <strong>〈FROM · 프롬〉 <small class="season">시즌 1~3</small></strong>
+          <span class="watch-line">넷플릭스에서 보기</span>
         </span>
         <span class="arrow" aria-hidden="true">›</span>
       </a>
@@ -190,7 +192,8 @@
       <a class="link movie streaming" href="https://www.coupangplay.com/content/8f3edbf3-6e4b-4fe0-ace4-cdd1aacd6509" target="_blank" rel="noopener">
         <span class="icon" aria-hidden="true">▶</span>
         <span class="copy">
-          <strong>〈EVIL · 이블〉 쿠팡플레이에서 보기</strong>
+          <strong>〈EVIL · 이블〉</strong>
+          <span class="watch-line">쿠팡플레이에서 보기</span>
         </span>
         <span class="arrow" aria-hidden="true">›</span>
       </a>
@@ -274,7 +277,15 @@
           copy.className = "copy";
 
           const title = document.createElement("strong");
-          title.textContent = `〈${from ? "FROM · 프롬" : movie.title}〉 ${movie.label || "왓챠에서 보기"}`;
+          const splitWatchLine = from || movie.url === "https://www.coupangplay.com/content/8f3edbf3-6e4b-4fe0-ace4-cdd1aacd6509";
+          const label = movie.label || "왓챠에서 보기";
+          title.textContent = `〈${from ? "FROM · 프롬" : movie.title}〉${splitWatchLine ? "" : ` ${label}`}`;
+          if (splitWatchLine && movie.description) {
+            const season = document.createElement("small");
+            season.className = "season";
+            season.textContent = movie.description;
+            title.append(season);
+          }
 
           const description = document.createElement("span");
           description.textContent = movie.description || "";
@@ -285,7 +296,14 @@
           arrow.textContent = "›";
 
           copy.append(title);
-          if (movie.description) copy.append(description);
+          if (splitWatchLine) {
+            const watch = document.createElement("span");
+            watch.className = "watch-line";
+            watch.textContent = label;
+            copy.append(watch);
+          } else if (movie.description) {
+            copy.append(description);
+          }
           link.append(displayIcon, copy, arrow);
           fragment.append(link);
         }
