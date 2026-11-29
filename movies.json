@@ -1,7 +1,7 @@
 [
   {
     "title": "프롬 (FROM)",
-    "url": "https://www.netflix.com/kr/title/81446288",
+    "url": "https://www.netflix.com/kr/title/81446288?preventIntent=true",
     "label": "넷플릭스에서 보기",
     "description": "시즌 1~3",
     "provider": "streaming",
