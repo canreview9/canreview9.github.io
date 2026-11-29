@@ -169,14 +169,14 @@
     <header>
       <img class="avatar" src="canreview-profile.jpg" alt="캔리뷰 프로필">
       <h1>CANREVIEW</h1>
-      <p class="handle">영화·드라마, 짧고 재밌게</p>
+      <p class="handle">짧고 재밌게</p>
     </header>
 
     <section class="links" aria-label="CANREVIEW 링크">
       <a class="link movie streaming" href="https://www.netflix.com/kr/title/81446288?preventIntent=true" target="_self" rel="noopener">
         <span class="icon netflix-icon" data-netflix-mark aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#b1060e" d="M5.398 0h4.332v23.679C8.262 23.731 6.818 23.84 5.398 24zm8.82 0h4.384v23.539c-1.444-.148-2.909-.247-4.384-.292z"/><path fill="#e50914" d="M5.398 0h4.669l8.535 23.539a72 72 0 0 0-4.999-.301z"/></svg></span>
         <span class="copy">
-          <strong>〈프롬 (FROM)〉 넷플릭스에서 보기</strong>
+          <strong>〈FROM · 프롬〉 넷플릭스에서 보기</strong>
           <span>시즌 1~3</span>
         </span>
         <span class="arrow" aria-hidden="true">›</span>
@@ -220,8 +220,7 @@
     </section>
 
     <p class="disclosure">
-      〈살인의 추억〉 왓챠 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.<br>
-      일반·정보 링크에는 제휴 수익이 연결되어 있지 않습니다.<br>
+      왓챠 제휴 링크를 통해 구매하면 수수료를 받을 수 있습니다.<br>
       시청 정보 확인: 2026.11.16 · 제공 여부와 이용 조건은 변경될 수 있습니다.
       <br>방문·링크 클릭 통계를 위해 Google 애널리틱스와 쿠키를 사용합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" style="color:inherit;text-decoration:underline">Google의 데이터 처리 안내</a>
     </p>
@@ -264,7 +263,7 @@
           copy.className = "copy";
 
           const title = document.createElement("strong");
-          title.textContent = `〈${movie.title}〉 ${movie.label || "왓챠에서 보기"}`;
+          title.textContent = `〈${from ? "FROM · 프롬" : movie.title}〉 ${movie.label || "왓챠에서 보기"}`;
 
           const description = document.createElement("span");
           description.textContent = movie.description || "";
