@@ -158,6 +158,11 @@
       text-align: center;
     }
 
+
+    .privacy { margin-bottom: 12px; color: var(--muted); line-height: 1.55; }
+    .privacy summary { cursor: pointer; text-decoration: underline; }
+    .privacy a { color: inherit; }
+
     @media (max-width: 360px) {
       main { padding-right: 14px; padding-left: 14px; }
       .link { padding-right: 13px; padding-left: 13px; }
@@ -220,12 +225,18 @@
     </section>
 
     <p class="disclosure">
-      제휴 링크를 통해 구매하면 수수료를 받을 수 있습니다.<br>
-      시청 정보 확인: 2026.11.16 · 제공 여부와 이용 조건은 변경될 수 있습니다.
-      <br>방문·링크 클릭 통계를 위해 Google 애널리틱스와 쿠키를 사용합니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" style="color:inherit;text-decoration:underline">Google의 데이터 처리 안내</a>
+      제휴 링크를 통해 구매하면 수수료를 받을 수 있습니다.
     </p>
 
-    <footer>© CANREVIEW</footer>
+    <footer>
+      <details class="privacy">
+        <summary>개인정보·쿠키 안내</summary>
+        <p>방문·링크 클릭 통계를 위해 Google 애널리틱스와 쿠키를 사용합니다.
+          <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 데이터 처리 안내</a>
+        </p>
+      </details>
+      © CANREVIEW
+    </footer>
   </main>
   <script>
     (async () => {
