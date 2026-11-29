@@ -160,7 +160,7 @@
     </header>
 
     <section class="links" aria-label="CANREVIEW 링크">
-      <a class="link movie streaming" href="https://www.netflix.com/kr/title/81446288" target="_self" rel="noopener">
+      <a class="link movie streaming" href="https://www.netflix.com/kr/title/81446288?preventIntent=true" target="_self" rel="noopener">
         <span class="icon" aria-hidden="true">▶</span>
         <span class="copy">
           <strong>〈프롬 (FROM)〉 넷플릭스에서 보기</strong>
@@ -234,8 +234,9 @@
         for (const movie of movies) {
           const link = document.createElement("a");
           link.className = `link movie ${movie.provider || "watcha"}`;
-          link.href = movie.url;
-          link.target = movie.url === "https://www.netflix.com/kr/title/81446288" ? "_self" : "_blank";
+          const from = movie.url === "https://www.netflix.com/kr/title/81446288" || movie.url === "https://www.netflix.com/kr/title/81446288?preventIntent=true";
+          link.href = from ? "https://www.netflix.com/kr/title/81446288?preventIntent=true" : movie.url;
+          link.target = from ? "_self" : "_blank";
           link.rel = movie.affiliate === true ? "sponsored noopener" : "noopener";
 
           const icon = document.createElement("span");
