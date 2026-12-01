@@ -1,5 +1,7 @@
 [
   {
+    "id": "from",
+    "platform": "netflix",
     "title": "프롬 (FROM)",
     "url": "https://www.netflix.com/kr/title/81446288?preventIntent=true",
     "label": "넷플릭스에서 보기",
@@ -9,6 +11,8 @@
     "affiliate": false
   },
   {
+    "id": "evil",
+    "platform": "coupang_play",
     "title": "EVIL · 이블",
     "url": "https://www.coupangplay.com/content/8f3edbf3-6e4b-4fe0-ace4-cdd1aacd6509",
     "label": "쿠팡플레이에서 보기",
@@ -18,6 +22,8 @@
     "affiliate": false
   },
   {
+    "id": "memories_of_murder",
+    "platform": "watcha",
     "title": "살인의 추억",
     "url": "https://watcha.com/af/0/Q2_gsO",
     "label": "왓챠에서 보기",
